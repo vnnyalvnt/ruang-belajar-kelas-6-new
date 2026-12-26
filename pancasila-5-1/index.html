@@ -18,6 +18,7 @@ img{max-width:100%;display:block}
 .sembunyi{display:none!important}
 header{position:sticky;top:0;z-index:20;background:var(--biru);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px}
 header img{width:38px;height:38px;border-radius:50%;background:#fff}
+#keRuang{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--emas);color:#2b1c00;transition:transform .2s}#keRuang:hover,#keRuang:focus-visible{transform:scale(1.08);outline:3px solid #fff}#keRuang svg{width:28px;height:28px}body.menguji #keRuang{display:none}
 header b{flex:1;font-size:1rem;line-height:1.25}
 .tb{border:0;border-radius:12px;padding:12px 20px;min-height:48px;font-weight:700;background:var(--biru);color:#fff}
 .tb.emas{background:var(--emas);color:#2b1c00}.tb.laut{background:var(--laut)}.tb.putih{background:#fff;color:var(--biru);border:2px solid var(--biru)}.tb.merah{background:var(--salah)}
@@ -118,7 +119,7 @@ input[type=text],input[type=tel]{width:100%;border:2px solid #b9c4d3;border-radi
 </style>
 </head>
 <body>
-<header><img id="logo" class="sembunyi" alt="Logo sekolah"><b id="judulAtas"></b><button class="tb" id="keBeranda">Beranda</button></header>
+<header><a id="keRuang" href="../index.html" title="Ruang Belajar" aria-label="Kembali ke Ruang Belajar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 3.6l9 7.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.6 10.6V20h4.6v-5.4h3.6V20h4.6v-9.4" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></a><img id="logo" class="sembunyi" alt="Logo sekolah"><b id="judulAtas"></b><button class="tb" id="keBeranda">Beranda</button></header>
 <main id="isi"></main>
 <div id="uji" class="sembunyi"></div>
 <div id="lapis"></div>
@@ -329,6 +330,7 @@ let kini='';
 function ke(h){kini=h;buka();try{if(location.hash.slice(1)!==h)location.hash=h;}catch(e){}}
 function buka(){if(U.aktif)return;const h=kini||'beranda';L.tombol=null;const m=MENU.find(x=>x[0]===h)||(h==='sumber'&&['sumber','','Sumber Materi']);$('#judulAtas').textContent=m?m[2]:INFO.judul;$('#keBeranda').classList.toggle('sembunyi',!m);(L[h]&&(m||h==='beranda')?L[h]:L.beranda)();}
 $('#keBeranda').addEventListener('click',()=>ke('beranda'));
+if(window.__SERVER_LOKAL__)$('#keRuang').remove();
 addEventListener('hashchange',()=>{const h=location.hash.slice(1)||'beranda';if(h!==kini){kini=h;buka();}});
 addEventListener('keydown',e=>{if(!U.aktif&&L.tombol)L.tombol(e);});
 

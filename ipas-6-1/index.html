@@ -18,6 +18,7 @@ img{max-width:100%;display:block}
 .sembunyi{display:none!important}
 header{position:sticky;top:0;z-index:20;background:var(--biru);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px}
 header img{width:38px;height:38px;border-radius:50%;background:#fff}
+#keRuang{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--emas);color:#2b1c00;transition:transform .2s}#keRuang:hover,#keRuang:focus-visible{transform:scale(1.08);outline:3px solid #fff}#keRuang svg{width:28px;height:28px}body.menguji #keRuang{display:none}
 header b{flex:1;font-size:1rem;line-height:1.25}
 .tb{border:0;border-radius:12px;padding:12px 20px;min-height:48px;font-weight:700;background:var(--biru);color:#fff}
 .tb.emas{background:var(--emas);color:#2b1c00}.tb.laut{background:var(--laut)}.tb.putih{background:#fff;color:var(--biru);border:2px solid var(--biru)}.tb.merah{background:var(--salah)}
@@ -202,17 +203,26 @@ header{background:#050818ee;border-bottom:3px solid #ffc93c}
 .bl3{width:110px;height:110px;display:block;margin-bottom:6px}.ensA{display:flex;gap:10px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap}.ensA p{color:#eaf0ff!important;flex:1;min-width:220px;margin:0}.ensK{margin-top:16px;color:#c3cff5;font-size:.98rem;line-height:1.5}
 .ilus canvas,.slide.lebar .atas canvas,.adegan3 canvas{width:100%;display:block}.ilus canvas{height:100%;object-fit:cover}.adegan3 canvas{aspect-ratio:3/1.75;object-fit:cover}.slide.lebar .atas canvas{max-height:46vh;object-fit:contain;border-radius:12px}.slide .gb{position:relative;overflow:hidden}.slide .gb canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .lapisE{position:fixed;inset:0;z-index:38;background:#02040ccc;display:grid;place-items:center;padding:12px}.kartuE{position:relative;background:#0c1538;border:2px solid #ffd86b;border-radius:20px;color:#eaf0ff;width:min(720px,100%);max-height:94vh;overflow:auto;padding:18px;display:grid;grid-template-columns:auto 1fr;gap:6px 20px}.kartuE>.bl3{width:210px;height:210px;align-self:start;margin:10px 6px}.kartuE .nav{grid-column:1/-1;margin:8px 0 0;flex-wrap:wrap}.kartuE h4{font-size:1.5rem;color:#ffd86b;margin:0 40px 2px 0}.kartuE table{width:100%;border-collapse:collapse}.kartuE td{border-top:1px solid #ffffff26;padding:6px 4px;vertical-align:top}.kartuE .an-x{background:#ffffff22}@media(max-width:640px){.kartuE{grid-template-columns:1fr;justify-items:stretch}.kartuE>.bl3{justify-self:center;width:170px;height:170px;margin:4px}}
-.langit .an{position:absolute!important;inset:0;z-index:1}.langit .an-kanvas{position:absolute!important;inset:0}.langit .tks{pointer-events:none}.langit .tks>*{pointer-events:none}.langit::after{z-index:1;pointer-events:none}.langit .an-fakta{z-index:6;top:14px;bottom:auto;max-height:calc(100% - 28px)}.langit .an-fakta.kecil{top:10px;bottom:auto;max-height:56%}.langit .an-status{display:none}.langit h1 small{display:block;font-size:.3em;letter-spacing:.02em;color:#cfe0ff;margin-top:.5em;line-height:1.3;font-weight:700}.langit .slg{color:#ffd86b;font-weight:700;font-size:1.25rem}
+.langit .an{position:absolute!important;inset:0;z-index:1}.langit .an-kanvas{position:absolute!important;inset:0}.langit .tks{pointer-events:none}.langit .tks>*{pointer-events:none}.langit::after{z-index:1;pointer-events:none}.langit .an-fakta{z-index:6;top:14px;bottom:auto;max-height:calc(100% - 28px)}.langit .an-status{display:none}.langit h1 small{display:block;font-size:.3em;letter-spacing:.02em;color:#cfe0ff;margin-top:.5em;line-height:1.3;font-weight:700}.langit .slg{color:#ffd86b;font-weight:700;font-size:1.25rem}
 @media(max-width:700px){.langit{min-height:min(78vh,620px)}}
 .kotakT{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .langit h1 small{font-size:clamp(.95rem,1.7vw,1.3rem)}.tiga3{grid-template-columns:repeat(3,1fr)!important}@media(max-width:900px){.tiga3{grid-template-columns:1fr 1fr!important}}@media(max-width:560px){.tiga3{grid-template-columns:1fr!important}}
 @media(max-width:560px){.slide.animasi .tk h2{font-size:1.35rem}.slide.animasi .tk{padding:10px 12px}}
 .slide .gb.utuh{background:#0a1030}@media(min-width:721px){.slide .gb.utuh canvas{object-fit:contain}}
+
+/* judul beranda minggir saat satu benda langit didekati */
+.langit .tks>*{transition:opacity .45s ease,transform .85s cubic-bezier(.3,.75,.2,1)}.langit h1{transform-origin:0 0}.langit h1 small,.langit h1 em{transition:opacity .4s ease}.langit::after{transition:opacity .8s ease}.langit .an-hitung{opacity:0;transition:opacity .5s ease}
+.langit:not(.dekat) .tks>*,.langit:not(.dekat) h1 small,.langit:not(.dekat) h1 em{transition-delay:.18s}
+.langit.dekat::after{opacity:0}.langit.dekat .tks>:not(h1){opacity:0;transform:translateX(-46px)}.langit.dekat .tks>:nth-child(3){transition-delay:.05s}.langit.dekat .tks>:nth-child(4){transition-delay:.1s}
+.langit.dekat h1{transform:translate(var(--gx,0px),var(--gy,0px)) scale(var(--gs,.45))}.langit.dekat h1 small,.langit.dekat h1 em{opacity:0}.langit.dekat .an-hitung{opacity:1;transition-delay:.45s}
+.langit .an-fakta:not([hidden]){animation:masukF .55s cubic-bezier(.3,.75,.2,1)}@keyframes masukF{from{opacity:0;transform:translateX(36px)}}.langit .an-fakta.kecil:not([hidden]){animation-name:naikF}.langit .an-fakta.kecil{top:auto;bottom:10px;max-height:46%}@keyframes naikF{from{opacity:0;transform:translateY(36px)}}
+@media(prefers-reduced-motion:reduce){.langit .tks>*,.langit h1 small,.langit h1 em,.langit::after,.langit .an-hitung{transition:none!important}.langit .an-fakta:not([hidden]){animation:none!important}}
+@media(max-height:480px){.langit .an-hitung{display:none!important}}
 @media print{body.menguji *{display:none!important}body.menguji::before{content:"Lembar asesmen tidak dapat dicetak dari sini."}}
 </style>
 </head>
 <body>
-<header><img id="logo" class="sembunyi" alt="Logo sekolah"><b id="judulAtas"></b><button class="tb" id="keBeranda">Beranda</button></header>
+<header><a id="keRuang" href="../index.html" title="Ruang Belajar" aria-label="Kembali ke Ruang Belajar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 3.6l9 7.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.6 10.6V20h4.6v-5.4h3.6V20h4.6v-9.4" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></a><img id="logo" class="sembunyi" alt="Logo sekolah"><b id="judulAtas"></b><button class="tb" id="keBeranda">Beranda</button></header>
 <main id="isi"></main>
 <div id="uji" class="sembunyi"></div>
 <div id="lapis"></div>
@@ -587,10 +597,13 @@ const CACAT=[];
 const L={};
 const tutup3=()=>{if(window.ANTARIKSA)ANTARIKSA.tutup();};
 L.tujuan=()=>tampil(el('h2',{},'Tujuan Belajar'),TUJUAN.map(x=>el('div',{kelas:'kartu'},el('h3',{},x.tp),el('p',{},x.isi),el('p',{gaya:'margin-top:10px;font-weight:700'},'Aku berhasil jika dapat:'),el('ol',{kelas:'isi'},x.hasil.map(h=>el('li',{},h))),el('p',{gaya:'margin-top:12px;font-weight:700'},'Buktikan dengan simulasi:'),el('div',{kelas:'kotakT'},x.sim.map(k=>{const d=ANTARIKSA.daftar().find(a=>a.k===k);return el('button',{kelas:'tb emas',onclick:()=>intip(k)},d.ikon+' '+d.judul);})))),el('div',{kelas:'kartu'},el('h3',{},'Sikap yang kita latih'),el('ul',{kelas:'isi'},SIKAP.map(x=>el('li',{},x)))));
-L.beranda=()=>{const w3=el('div',{kelas:'an an-polos'});tampil(
+L.beranda=()=>{const w3=el('div',{kelas:'an an-polos'});
+ const ukurJ=()=>{const s=w3.closest('.langit');if(!s)return;const t=s.querySelector('.tks'),h=s.querySelector('h1'),k=Math.min(1,30/parseFloat(getComputedStyle(h).fontSize));s.style.setProperty('--gs',k.toFixed(3));s.style.setProperty('--gx',(16-t.offsetLeft-h.offsetLeft)+'px');s.style.setProperty('--gy',(14-t.offsetTop-h.offsetTop)+'px');};
+ const dekat=v=>{const s=w3.closest('.langit');if(s){if(v)ukurJ();s.classList.toggle('dekat',v);}};
+ tampil(
  CACAT.length?el('div',{kelas:'umpan s'},'Isi MPI perlu diperbaiki: '+CACAT.join('; ')+'.'):null,
  el('section',{kelas:'langit'},G[INFO.sampul]&&el('img',{src:G[INFO.sampul],alt:INFO.altSampul}),w3,el('div',{kelas:'tks'},el('h1',{},INFO.judul,el('small',{},INFO.panjang),el('em',{},'Mengembara di Jagat Raya')),el('p',{kelas:'slg'},'“'+INFO.slogan+'”'),el('p',{},INFO.ket),sapa('Ketuk planetnya, Penjelajah!'))),
- el('section',{kelas:'menu tiga3'},MENU.filter(m=>m[0]!=='kredit').map(m=>el('button',{kelas:m[4]?'utama':'',onclick:()=>ke(m[0])},el('span',{kelas:'ik','aria-hidden':'true'},m[1]),el('span',{},el('b',{},m[2]),el('span',{},m[3]))))),el('p',{gaya:'text-align:center;margin-top:18px'},el('button',{kelas:'tautKredit',onclick:()=>ke('kredit')},'Sumber data dan gambar')));requestAnimationFrame(()=>setTimeout(()=>{if(w3.isConnected&&!ANTARIKSA.kini&&ANTARIKSA.ada()&&!document.querySelector('.intip'))ANTARIKSA.buka(w3,'tata',{polos:1,dpr:1.5});},150));};
+ el('section',{kelas:'menu tiga3'},MENU.filter(m=>m[0]!=='kredit').map(m=>el('button',{kelas:m[4]?'utama':'',onclick:()=>ke(m[0])},el('span',{kelas:'ik','aria-hidden':'true'},m[1]),el('span',{},el('b',{},m[2]),el('span',{},m[3]))))),el('p',{gaya:'text-align:center;margin-top:18px'},el('button',{kelas:'tautKredit',onclick:()=>ke('kredit')},'Sumber data dan gambar')));requestAnimationFrame(()=>setTimeout(()=>{if(w3.isConnected&&!ANTARIKSA.kini&&ANTARIKSA.ada()&&!document.querySelector('.intip')){ANTARIKSA.buka(w3,'tata',{polos:1,dpr:1.5,dekat});if(window.ResizeObserver)new ResizeObserver(ukurJ).observe(w3);}},150));};
 const buka3=(w,k,selesai,opsi)=>{const X=ANTARIKSA.buka(w,k,{},selesai);if(X&&opsi&&X.atur)X.atur(opsi);if(!X&&G['m_'+k])w.append(el('img',{src:G['m_'+k],alt:'Gambar simulasi',gaya:'display:block;width:100%;max-height:50vh;object-fit:contain'}));};
 L.kredit=()=>tampil(el('h2',{},'Sumber Data dan Gambar'),el('div',{kelas:'kartu'},el('h3',{},'Sumber data'),el('ul',{kelas:'isi'},SUMBER.map(x=>el('li',{},x)))),el('div',{kelas:'kartu'},el('h3',{},'Sumber gambar'),el('ul',{kelas:'isi'},KREDIT.map(x=>el('li',{},x)))));
 /* pilihan TP untuk latihan dan kuis */
@@ -704,6 +717,7 @@ let kini='';
 function ke(h){kini=h;buka();try{if(location.hash.slice(1)!==h)location.hash=h;}catch(e){}}
 function buka(){if(U.aktif)return;tutupIntip();tutupE();tutup3();const h=kini||'beranda';L.tombol=null;const m=MENU.find(x=>x[0]===h);$('#judulAtas').textContent=m?m[2]:INFO.judul;$('#keBeranda').classList.toggle('sembunyi',!m);(L[h]&&(m||h==='beranda')?L[h]:L.beranda)();}
 $('#keBeranda').addEventListener('click',()=>ke('beranda'));
+if(window.__SERVER_LOKAL__)$('#keRuang').remove();
 addEventListener('hashchange',()=>{const h=location.hash.slice(1)||'beranda';if(h!==kini){kini=h;buka();}});
 addEventListener('keydown',e=>{if(!U.aktif&&L.tombol)L.tombol(e);});
 
