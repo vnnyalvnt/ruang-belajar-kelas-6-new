@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Manggar dari Antariksa</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--ink:#07323c;--panel:#fff;--laut:#0b6e80;--merah:#d6402b;--soft:#e2f1f2}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#0a4552;color:var(--ink);font:16px/1.5 "Segoe UI",Roboto,Arial,sans-serif}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;filter:contrast(1.1) saturate(1.16)}
+#label{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#label button{position:absolute;left:0;top:0;pointer-events:auto;background:var(--panel);border-radius:22px;padding:6px 13px;font-size:14px;font-weight:600;white-space:nowrap;min-height:36px;box-shadow:0 3px 10px #0005;will-change:transform}
+#label button::after{content:"";position:absolute;left:var(--s,50%);top:100%;height:var(--t,17px);border-left:2px solid #fff}
+#label button.on{background:var(--merah);color:#fff}
+#atas{position:fixed;top:0;left:0;right:0;padding:10px 12px;display:flex;gap:8px;align-items:center;pointer-events:none}
+#atas>*{pointer-events:auto}
+#atas h1{font-size:18px;line-height:1.1;margin:0;color:#fff;text-shadow:0 1px 6px #000a;flex:1;pointer-events:none}
+#waktu{display:flex;background:#fff;border-radius:22px;padding:2px}
+#waktu button{background:none;padding:0 12px;border-radius:20px;font-size:14px;font-weight:600;min-height:40px}
+#waktu button[aria-pressed=true]{background:var(--laut);color:#fff}
+.bulat{width:44px;height:44px;border-radius:50%;background:#fff;font-weight:700;padding:0;flex:none}
+#kompas svg{display:block;margin:auto}
+#bawah{position:fixed;left:0;right:0;bottom:0;pointer-events:none;display:flex;flex-direction:column;gap:8px}
+#bawah>*{pointer-events:auto}
+#kartu{background:var(--panel);margin:0 12px;border-radius:18px;padding:14px 16px;max-width:460px;box-shadow:0 8px 30px #0006;max-height:50vh;overflow:auto}
+#kartu h2{margin:0 40px 4px 0;font-size:20px;line-height:1.2}
+#kartu p{margin:0 0 8px}#kartu .t{background:var(--soft);padding:8px 12px;border-radius:12px}
+#kartu small{font-size:13px;color:#3f626a}
+#kartu .x{float:right;background:var(--soft);width:44px;height:44px;border-radius:50%;margin:-4px -6px 0 0;font-size:20px}
+#kartu details{margin:0 0 10px;border-radius:12px;background:#fff4d9;padding:0 12px}#kartu summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;list-style:none}#kartu summary::before{content:'';width:9px;height:9px;border:solid var(--merah);border-width:0 3px 3px 0;transform:rotate(45deg);margin:-4px 12px 0 4px;flex:none}#kartu details[open] summary::before{transform:rotate(-135deg);margin-top:4px}#kartu summary::-webkit-details-marker{display:none}#kartu summary:focus-visible{outline:3px solid #ffb300}
+.aksi{display:flex;gap:8px;flex-wrap:wrap}
+.b{background:var(--laut);color:#fff;border-radius:24px;padding:8px 18px;font-weight:600}
+.b.m{background:var(--merah)}.b.p{background:#fff;color:var(--ink)}.b.g{background:#fff4d9;color:var(--ink)}
+#tempat{display:flex;gap:8px;overflow-x:auto;padding:4px 12px 14px;scrollbar-width:none}
+#tempat button{flex:none;background:#062f39e6;color:#fff;border-radius:22px;padding:6px 14px;font-size:14px}
+#tempat button.sudah::before{content:"✓ ";color:#ffd34d;font-weight:700}
+#tempat button.on{background:var(--merah)}
+#mulai{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 20px 40px;color:#fff;background:linear-gradient(#0000 25%,#04262ee6 75%)}
+#mulai h2{font-size:clamp(38px,11vw,64px);line-height:1;margin:0 0 10px;max-width:9em}
+#mulai p{margin:0 0 18px;max-width:34em}
+#kredit{margin-top:14px;font-size:13px;opacity:.85}
+#label button[data-p=k]::before{content:'‹ '}#label button[data-p=n]::before{content:' ›'}#label button[data-p=k]::after,#label button[data-p=n]::after{display:none}
+dialog{border:0;border-radius:18px;padding:20px;max-width:540px;width:calc(100% - 24px);color:var(--ink);max-height:86vh}
+dialog h2{margin:0 0 8px;font-size:22px}dialog h3{margin:14px 0 2px;font-size:16px}dialog p,dialog ul{margin:0 0 8px}dialog ul{padding-left:20px}
+#jamku{margin:0 12px;background:#062f39ee;color:#fff;border-radius:16px;padding:8px 12px;display:grid;gap:6px;max-width:980px}.brs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#jamT{font-weight:700;color:#ffd34d;min-width:12.5em;font-variant-numeric:tabular-nums}#jamR{flex:1 1 180px;min-width:120px;height:34px;accent-color:#ffd34d}#cepat{display:flex;gap:4px;flex-wrap:wrap}#cepat button,#cepatJam button{background:#ffffff1f;color:#fff;border-radius:18px;padding:4px 11px;font-size:13.5px;min-height:40px;font-weight:600}#cepat button[aria-pressed=true],#cepatJam button[aria-pressed=true]{background:#ffd34d;color:#2b1c00}
+#labelL{position:fixed;inset:0;overflow:hidden;pointer-events:none}#labelL button{position:absolute;left:0;top:0;pointer-events:auto;background:none;color:#fff;font-size:13.5px;font-weight:600;padding:4px 8px;min-height:32px;text-shadow:0 0 5px #000,0 1px 3px #000;white-space:nowrap}#labelL .ar{color:#ffd34d;font-size:20px;font-weight:700}#labelL .pl{color:#ffe08a}#labelL .rs{color:#9fc6ff;font-weight:400;font-style:italic}
+#atas .b{min-height:44px;padding:6px 14px;font-size:14px}.pil{display:grid;gap:8px;margin:0 0 8px}.pil button{background:var(--soft);border-radius:12px;padding:8px 14px;text-align:left;font-weight:600}.pil .ya{background:#cfeed8}.pil .bk{background:#fde0dc}
+.langit2 #label{display:none}.langit2 #tempat{display:none}#kartu h2+.t{clear:right}#kartu table{width:100%;border-collapse:collapse;margin:0 0 8px;font-size:15px}#kartu td{border-top:1px solid #cfe0e2;padding:5px 4px}
+@media(max-width:560px){#jamku{display:flex;flex-wrap:wrap;gap:6px 8px;padding:6px 10px}.brs{display:contents}#jamT{min-width:0!important;font-size:14px}#jamR{flex:1 1 90px;min-width:90px}#cepat,#cepatJam{flex:1 0 100%;display:flex;flex-wrap:nowrap;gap:5px;overflow-x:auto;scrollbar-width:none}#cepat>*,#cepatJam>*{flex:none}#tempat{padding-bottom:8px}#atas h1{visibility:hidden}.langit2 #cepat{display:none}#atas .b{padding:6px 10px;font-size:13px}#jamT{min-width:100%}#kartu{max-height:31vh;padding:10px 12px;font-size:15px}#kartu h2{font-size:17px}#kartu .aksi .b{padding:6px 13px;font-size:14.5px}}
+@media(max-height:660px) and (min-width:561px){#kartu{max-height:42vh}#tempat{padding-bottom:8px}#bawah{gap:5px}}@media(max-height:660px) and (min-width:1160px){#jamku{display:flex;max-width:none;gap:8px;flex-wrap:nowrap}#jamku .brs{flex-wrap:nowrap}#jamku .brs:first-child{flex:1}#cepat,#cepatJam{flex-wrap:nowrap}#cepat button,#cepatJam button{padding:4px 9px;font-size:13px;white-space:nowrap}#jamT{min-width:0;white-space:nowrap}#jamR{min-width:70px;flex:1 1 70px}#kartu{max-height:52vh}}
+[hidden]{display:none!important}
+@media(max-width:430px){#atas h1{font-size:15px}#waktu button{padding:0 9px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head><body>
+<canvas id="c" aria-label="Peta 3D Kota Manggar. Gunakan tombol nama tempat di bawah untuk berpindah."></canvas>
+<div id="label" aria-hidden="true"></div><div id="labelL"></div>
+<div id="atas" hidden><h1>Manggar dari Antariksa</h1>
+<button id="kelangit" class="b g">Lihat langit</button><button id="naik" class="b p">Ke antariksa</button><button id="kompas" class="bulat" aria-label="Hadapkan ke utara"><svg width="36" height="36" viewBox="-18 -18 36 36"><g id="jarum"><path d="M0-9L5 9L0 5L-5 9Z" fill="#d6402b"/><text y="-9.5" text-anchor="middle" font-size="9" font-weight="700" fill="#07323c">U</text></g></svg></button>
+<button id="info" class="bulat" aria-label="Tentang peta ini">i</button></div>
+<div id="bawah" hidden><section id="kartu" aria-live="polite" hidden></section><div id="jamku"><div class="brs"><output id="jamT" aria-live="off"></output><input id="jamR" type="range" min="0" max="1439" step="1" aria-label="Jam di Manggar"><div id="cepat" role="group" aria-label="Kecepatan waktu"></div></div><div class="brs" id="cepatJam"></div></div><nav id="tempat" aria-label="Daftar tempat"></nav></div>
+<div id="mulai"><h2>Manggar dari Antariksa</h2><p id="muat">Menyiapkan kota …</p><div class="aksi" id="tombolMulai" hidden><button class="b m" id="kesekolah">Mendarat di sekolah</button><button class="b p" id="tur">Terbang keliling</button><button class="b p" id="bebas">Jelajah sendiri</button></div><small id="kredit">© OpenStreetMap, Overture Maps · Sentinel-2 cloudless oleh EOX (Copernicus Sentinel 2024)</small></div>
+<dialog id="dlg"><h2>Tentang peta ini</h2>
+<h3>Mengikuti data asli</h3><ul><li>Permukaan tanah dan laut dari citra satelit tahun 2024.</li><li>Letak, ukuran, dan arah sekitar 10.000 bangunan dari peta terbuka. Sebagian besar dikenali komputer dari citra satelit, jadi bisa ada yang keliru.</li><li>Garis pantai, kolong, sungai, jalan, dan bentuk bukit. Tinggi bukit digambar dua kali lipat supaya mudah terlihat.</li></ul>
+<h3>Dibuat mirip aslinya</h3><ul><li>Sekolah, masjid, kelenteng, pasar, tugu, pelabuhan, dan Bukit Samak dimodelkan ulang dengan mengacu pada foto. Tidak semua bagiannya persis sama.</li></ul>
+<h3>Perkiraan</h3><ul><li>Tinggi, jendela, teras, pagar, dan warna rumah warga, serta letak setiap pohon, tiang listrik, kendaraan, dan perahu.</li></ul>
+<h3>Langit yang sebenarnya</h3><ul><li>Letak Matahari, Bulan, planet, dan lebih dari 2.300 bintang dihitung untuk Manggar menurut tanggal dan jam yang kamu pilih.</li><li>Matahari, Bulan, dan planet digambar lebih besar supaya mudah dilihat. Awan hanya hiasan.</li><li>Tiang bendera sekolah pada peta tingginya 9 meter. Tinggi aslinya dapat berbeda.</li></ul>
+<h3>Cara memakai</h3><p>Geser satu jari untuk memutar. Cubit untuk mendekat atau menjauh. Geser dua jari untuk berpindah. Ketuk nama tempat untuk membaca kartunya.</p>
+<h3>Sumber</h3><p>Peta: © Kontributor <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> dan <a target="_blank" rel="noopener" href="https://overturemaps.org">Overture Maps Foundation</a> (ODbL), termasuk Google Open Buildings dan Microsoft ML Buildings. Citra: <a target="_blank" rel="noopener" href="https://s2maps.eu">Sentinel-2 cloudless</a> oleh <a target="_blank" rel="noopener" href="https://eox.at">EOX IT Services GmbH</a> (memuat data Copernicus Sentinel 2024 yang dimodifikasi), CC BY-NC-SA 4.0, hanya untuk pemakaian nonkomersial. Tekstur rumput dan tanah: <a target="_blank" rel="noopener" href="https://github.com/BabylonJS/Assets">Babylon.js Assets</a> (CC BY 4.0, diolah). Riak air: three.js. Bintang dan rasi: <a target="_blank" rel="noopener" href="https://github.com/ofrohn/d3-celestial">d3-celestial</a> (Olaf Frohn, BSD). Letak planet: JPL. Permukaan Bulan: Celestia Content dan NASA. Ketinggian: Terrain Tiles, data SRTM. Fakta: <a target="_blank" rel="noopener" href="https://www.beltim.go.id/sekilas-beltim/gambaran-umum">Pemkab Belitung Timur</a>, <a target="_blank" rel="noopener" href="https://ejournal.brin.go.id/purbawidya/article/download/66/17">Jurnal Purbawidya BRIN</a>, <a target="_blank" rel="noopener" href="https://sastrainggris.ubb.ac.id/karya-sastra/e-c-electrische-centrale-manggar-a-belitung-timur">Universitas Bangka Belitung</a>, <a target="_blank" rel="noopener" href="https://www.indonesia.travel/id-id/muslim-friendly-travel/attraction/masjid-agung-dasussalam-manggar/">Kementerian Pariwisata</a>, <a target="_blank" rel="noopener" href="https://direktoripariwisata.id/pdf/701">Direktori Pariwisata</a>, <a target="_blank" rel="noopener" href="https://mongabay.co.id/2019/11/03/mendulang-karbon-di-negeri-sejuta-kolong/amp/">Mongabay</a>, <a target="_blank" rel="noopener" href="https://koran-jakarta.com/2026-01-10/wisata-ngopi-di-negeri-laskar-pelangi">Koran Jakarta</a>.</p>
+<form method="dialog"><button class="b">Tutup</button></form></dialog>
+<script src="./jelajah.js"></script>
+<script>addEventListener('error',()=>{const m=document.getElementById('muat');if(m&&!window.__siap)m.textContent='Peta 3D belum bisa dibuka di gawai ini. Coba muat ulang, atau buka dengan Chrome versi terbaru.'},true);addEventListener('unhandledrejection',()=>{const m=document.getElementById('muat');if(m&&!window.__siap)m.textContent='Sebagian berkas belum termuat. Periksa internet, lalu muat ulang halaman.'})</script>
+</body></html>
